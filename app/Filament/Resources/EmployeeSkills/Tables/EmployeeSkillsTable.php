@@ -16,24 +16,25 @@ class EmployeeSkillsTable
     {
         return $table
             ->columns([
-                TextColumn::make('employee_id')
-                    ->numeric()
+                TextColumn::make('employee.user.name')
+                    ->label('Nama Karyawan')
                     ->sortable(),
-                TextColumn::make('skill_type_id')
-                    ->numeric()
+                TextColumn::make('skillType.name')
+                    ->label('Kategori Sklill')
                     ->sortable(),
-                TextColumn::make('skill_id')
-                    ->numeric()
+                TextColumn::make('skill.name')
+                    ->label('Skill')
                     ->sortable(),
-                TextColumn::make('skill_level_id')
-                    ->numeric()
+                TextColumn::make('skillLevel.name')
+                    ->label('Level Skill')
                     ->sortable(),
                 TextColumn::make('level_progress')
                     ->numeric()
                     ->sortable(),
                 IconColumn::make('is_default_level')
                     ->boolean(),
-                ImageColumn::make('image'),
+                ImageColumn::make('image')
+                    ->label('Image'),
                 TextColumn::make('effective_date')
                     ->date()
                     ->sortable(),

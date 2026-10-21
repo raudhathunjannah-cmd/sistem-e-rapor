@@ -8,6 +8,7 @@ use App\Filament\Resources\SkillTypes\Pages\ListSkillTypes;
 use App\Filament\Resources\SkillTypes\Schemas\SkillTypeForm;
 use App\Filament\Resources\SkillTypes\Tables\SkillTypesTable;
 use App\Models\SkillType;
+use UnitEnum;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -18,7 +19,11 @@ class SkillTypeResource extends Resource
 {
     protected static ?string $model = SkillType::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|UnitEnum|null $navigationGroup = 'Human Resource Management';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedTrophy;
+
+    protected static ?string $navigationParentItem = "Employee Skills";
 
     protected static ?string $recordTitleAttribute = 'name';
 

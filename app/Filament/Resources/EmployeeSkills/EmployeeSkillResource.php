@@ -8,6 +8,7 @@ use App\Filament\Resources\EmployeeSkills\Pages\ListEmployeeSkills;
 use App\Filament\Resources\EmployeeSkills\Schemas\EmployeeSkillForm;
 use App\Filament\Resources\EmployeeSkills\Tables\EmployeeSkillsTable;
 use App\Models\EmployeeSkill;
+use UnitEnum;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -17,6 +18,8 @@ use Filament\Tables\Table;
 class EmployeeSkillResource extends Resource
 {
     protected static ?string $model = EmployeeSkill::class;
+
+    protected static string|UnitEnum|null $navigationGroup = 'Human Resource Management';
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 

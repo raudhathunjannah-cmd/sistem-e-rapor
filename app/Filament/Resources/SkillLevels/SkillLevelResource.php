@@ -9,6 +9,7 @@ use App\Filament\Resources\SkillLevels\Schemas\SkillLevelForm;
 use App\Filament\Resources\SkillLevels\Tables\SkillLevelsTable;
 use App\Models\SkillLevel;
 use BackedEnum;
+use UnitEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
@@ -18,7 +19,11 @@ class SkillLevelResource extends Resource
 {
     protected static ?string $model = SkillLevel::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|UnitEnum|null $navigationGroup = 'Human Resource Management';
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedChartBar;
+
+    protected static ?string $navigationParentItem = 'Employee Skills';
 
     protected static ?string $recordTitleAttribute = 'name';
 
@@ -34,9 +39,7 @@ class SkillLevelResource extends Resource
 
     public static function getRelations(): array
     {
-        return [
-            //
-        ];
+        return [];
     }
 
     public static function getPages(): array
