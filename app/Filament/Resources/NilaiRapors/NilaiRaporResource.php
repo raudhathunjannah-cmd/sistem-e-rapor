@@ -18,6 +18,8 @@ class NilaiRaporResource extends Resource
 {
     protected static ?string $model = NilaiRapor::class;
 
+    protected static ?string $navigationLabel = 'Input Rapor';
+    protected static ?string $pluralLabel = 'Daftar Rapor Siswa';
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'semester';
@@ -46,5 +48,20 @@ class NilaiRaporResource extends Resource
             'create' => CreateNilaiRapor::route('/create'),
             'edit' => EditNilaiRapor::route('/{record}/edit'),
         ];
+    }
+    
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->hasAnyRole(['admin', 'guru', 'kepsek']);
+    }
+    
+    public static function canDelete($record): bool
+    {
+        return auth()->user()->hasRole('admin');
+    }
+
+    public static function canCreate(): bool
+    {
+        return auth()->user()->hasAnyRole(['admin', 'guru']);
     }
 }

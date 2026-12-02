@@ -13,13 +13,11 @@ class NilaiRaporForm
     {
         return $schema
             ->components([
-                // BAGIAN 1: IDENTITAS (Pilih Siswa & Semester)
                 \Filament\Schemas\Components\Section::make('Identitas Rapor')
                     ->schema([
                         Select::make('siswa_id')
                             ->relationship('siswa', 'nama_lengkap')
-                            ->label('Pilih Siswa')
-                            ->searchable()
+                            ->label('Nama Siswa')
                             ->required(),
                         Select::make('semester')
                             ->options(['1 (satu)' => '1 (satu)', '2 (dua)' => '2 (dua)'])->required(),

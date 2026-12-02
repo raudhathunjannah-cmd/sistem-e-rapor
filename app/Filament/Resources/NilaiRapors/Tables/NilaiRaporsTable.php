@@ -14,8 +14,10 @@ class NilaiRaporsTable
     {
         return $table
             ->columns([
-                TextColumn::make('siswa.id')
-                    ->searchable(),
+                TextColumn::make('siswa.nama_lengkap')
+                    ->label('Nama Siswa')
+                    ->searchable()
+                    ->sortable(),
                 TextColumn::make('semester')
                     ->searchable(),
                 TextColumn::make('kelompok_usia')

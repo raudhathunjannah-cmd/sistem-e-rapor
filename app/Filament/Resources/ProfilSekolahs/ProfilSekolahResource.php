@@ -47,4 +47,9 @@ class ProfilSekolahResource extends Resource
             'edit' => EditProfilSekolah::route('/{record}/edit'),
         ];
     }
+    
+    public static function canViewAny(): bool
+    {
+        return auth()->user()->hasRole('admin');
+    }
 }

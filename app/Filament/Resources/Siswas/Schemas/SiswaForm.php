@@ -46,6 +46,13 @@ class SiswaForm
                         TextInput::make('pekerjaan_ayah')->required(),
                         TextInput::make('pekerjaan_ibu')->required(),
                         
+                        // INI DIA KODE UNTUK AKUN ORANG TUA
+                        Select::make('user_id')
+                            ->label('Akun Orang Tua (Email)')
+                            ->relationship('user', 'email')
+                            ->searchable()
+                            ->preload(),
+                        
                         Textarea::make('jalan')->label('Jalan/Dusun')->columnSpanFull(),
                         TextInput::make('desa_kelurahan')->label('Desa/Kelurahan'),
                         TextInput::make('kecamatan')->label('Kecamatan'),
