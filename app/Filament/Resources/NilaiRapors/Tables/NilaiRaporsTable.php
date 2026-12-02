@@ -2,9 +2,11 @@
 
 namespace App\Filament\Resources\NilaiRapors\Tables;
 
+use Filament\Actions\Action; 
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\DeleteAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -54,7 +56,16 @@ class NilaiRaporsTable
                 //
             ])
             ->recordActions([
+                Action::make('cetak_pdf')
+                    ->label('Cetak PDF')
+                    ->icon('heroicon-o-printer')
+                    ->color('success')
+                    ->url(fn ($record) => route('cetak.rapor', $record->id))
+                    ->openUrlInNewTab(),
+
+
                 EditAction::make(),
+                DeleteAction::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

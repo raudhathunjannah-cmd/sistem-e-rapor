@@ -2,21 +2,25 @@
 
 namespace App\Filament\Pages;
 
-use Filament\Pages\Page;
 use App\Models\NilaiRapor;
+use BackedEnum;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Schemas\Schema;
 use Filament\Notifications\Notification;
+use Filament\Pages\Page;
+use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
-use BackedEnum;
+use UnitEnum;
 
 class RaporAnak extends Page implements HasForms
 {
     use InteractsWithForms;
 
+    protected static string|UnitEnum|null $navigationGroup = 'Akademik';
+
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText; 
+    
     protected static ?string $navigationLabel = 'Rapor Anak Saya';
     
     // PERBAIKAN: Hapus kata 'static' di sini

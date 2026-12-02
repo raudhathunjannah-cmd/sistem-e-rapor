@@ -8,6 +8,7 @@ use App\Filament\Resources\ProfilSekolahs\Pages\ListProfilSekolahs;
 use App\Filament\Resources\ProfilSekolahs\Schemas\ProfilSekolahForm;
 use App\Filament\Resources\ProfilSekolahs\Tables\ProfilSekolahsTable;
 use App\Models\ProfilSekolah;
+use UnitEnum;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -18,7 +19,9 @@ class ProfilSekolahResource extends Resource
 {
     protected static ?string $model = ProfilSekolah::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|UnitEnum|null $navigationGroup = 'Data Master';
+    
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingOffice2;
 
     protected static ?string $recordTitleAttribute = 'nama_tk';
 

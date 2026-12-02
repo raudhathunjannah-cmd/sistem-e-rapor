@@ -8,6 +8,7 @@ use App\Filament\Resources\NilaiRapors\Pages\ListNilaiRapors;
 use App\Filament\Resources\NilaiRapors\Schemas\NilaiRaporForm;
 use App\Filament\Resources\NilaiRapors\Tables\NilaiRaporsTable;
 use App\Models\NilaiRapor;
+use UnitEnum;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
@@ -18,9 +19,13 @@ class NilaiRaporResource extends Resource
 {
     protected static ?string $model = NilaiRapor::class;
 
+    protected static string|UnitEnum|null $navigationGroup = 'Akademik'; 
+
     protected static ?string $navigationLabel = 'Input Rapor';
+
     protected static ?string $pluralLabel = 'Daftar Rapor Siswa';
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
 
     protected static ?string $recordTitleAttribute = 'semester';
 
